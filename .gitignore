@@ -1,0 +1,6 @@
+# 私人文件不上传
+.workbuddy-backup-MEMORY.md
+
+# Python 运行产物
+__pycache__/
+*.pyc
