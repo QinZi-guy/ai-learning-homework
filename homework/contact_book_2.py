@@ -39,11 +39,72 @@
 #   - return 之后函数立刻结束，写在 return 下面的代码永远不执行
 #   - 主循环里不许直接写 person["姓名"]，person 可能是 None → TypeError
 # ====== 从下面开始写你的代码 =======
-def calc():
-    print(85)
-def calc2():
-    return 85
+def add_contact(contacts):
+    name = input("请输入姓名：")
+    phone = input("请输入电话：")
+    contact = {"姓名": name, "电话": phone}
+    contacts.append(contact)
+    print(f"已添加 {name}")
 
-a = calc()  
-b = calc2()    
-print(a, b)   
+
+def show_all(contacts):
+    if len(contacts) == 0:
+        print("通讯录是空的")
+    else:
+        for person in contacts:
+            print(f"姓名：{person['姓名']}，电话：{person['电话']}")
+
+
+def find_contact(contacts, keyword):
+    for person in contacts:
+        if keyword in person["姓名"]:
+            return person
+    return None
+
+
+def delete_contact(contacts, keyword):
+    person = find_contact(contacts, keyword)
+    if person is None:
+        return None
+    contacts.remove(person)
+    return person
+
+
+contacts = []
+
+while True:
+    print("====== 通讯录 ======")
+    print("1. 添加联系人")
+    print("2. 查看全部联系人")
+    print("3. 查找联系人")
+    print("4. 删除联系人")
+    print("0. 退出")
+    choice = input("请选择：")
+    if choice == "1":
+        add_contact(contacts)
+    elif choice == "2":
+        show_all(contacts)
+    elif choice == "3":
+        keyword = input("请输入要查找的姓名关键字：")
+        if keyword == "":
+            print("关键字不能为空")
+            continue
+        person = find_contact(contacts, keyword)
+        if person is None:
+            print("没找到")
+        else:
+            print(f"姓名：{person['姓名']}，电话：{person['电话']}")
+    elif choice == "4":
+        keyword = input("请输入要删除的姓名关键字：")
+        if keyword == "":
+            print("关键字不能为空")
+            continue
+        person = delete_contact(contacts, keyword)
+        if person is None:
+            print("没有这个人")
+        else:
+            print(f"已删除 {person['姓名']}")
+    elif choice == "0":
+        break
+    else:
+        print("无效选择")

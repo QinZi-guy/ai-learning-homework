@@ -27,3 +27,43 @@
 #   - 没有 return 的函数，返回值是 None —— 打印 None 不是报错，是"没东西"
 #   - 参数个数必须对上：make_card("张三") 少一个会报 TypeError
 # ====== 从下面开始写你的代码 ======
+def calc_average(scores):
+    if len(scores) == 0:
+        return 0
+    return round(sum(scores) / len(scores), 2)
+scores=[]
+count=int(input("要输入几个成绩:"))
+for i in range(count):
+    score=int(input(f"请输入第{i+1}个成绩:"))
+    scores.append(score)
+average=calc_average(scores)
+print(f"平均分是{average}")
+
+def is_pass(score):
+    return score >= 60
+scores = [90, 58, 72, 45, 61]
+pass_count = 0
+for s in scores:
+    if is_pass(s):
+        pass_count += 1
+pass_rate = (pass_count / len(scores)) * 100
+print(f"及格 {pass_count} 人，及格率 {pass_rate:.1f}%")
+
+
+def make_card(name, age, city):
+    return {"姓名": name, "年龄": age, "城市": city}
+card1 = make_card("张三", 21, "南宁")
+card2 = make_card("李四", 25, "北京")
+print(card1) 
+print(card2) 
+
+cards = []
+for i in range(3):
+    name = input(f"请输入第{i+1}个人的姓名：")
+    age = int(input(f"请输入第{i+1}个人的年龄："))
+    city = input(f"请输入第{i+1}个人的城市：")
+    card = make_card(name, age, city)
+    cards.append(card)
+print("姓名-城市列表：")
+for card in cards:
+    print(f"{card['姓名']}-{card['城市']}")
