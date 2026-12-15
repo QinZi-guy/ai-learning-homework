@@ -1,6 +1,9 @@
 # 私人文件不上传
 .workbuddy-backup-MEMORY.md
 
+# 老师修文件权限时留下的备份（本地保留，不上传言）
+.acl-recovery/
+
 # Python 运行产物
 __pycache__/
 *.pyc

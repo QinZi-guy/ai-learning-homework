@@ -21,8 +21,9 @@
 #   - append 的写法是 scores.append(score)，不是 append(scores, score)
 # ====== 从下面开始写你的代码 ======
 scores = []
-pepole = int(input("请输入要统计的人数:"))
-for i in range(pepole):
+highest = 0
+people = int(input("请输入要统计的人数:"))
+for i in range(people):
     score = int(input(f"请输入第{i+1}个人的成绩:"))
     scores.append(score)
 print(f"全部成绩：{scores}")
@@ -33,5 +34,5 @@ for s in scores:
     if s > highest:
         highest = s
 average = round(total / len(scores), 2)
-print(f"总分：{total}｜平均分：{average}｜最高分：{highest}")
+print(f"总分：{total}｜平均分：{average}")
 print(f"内置函数 max() 结果：{max(scores)}")
